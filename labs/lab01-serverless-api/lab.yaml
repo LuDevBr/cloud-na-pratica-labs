@@ -1,0 +1,38 @@
+# Definição do LAB01. O conteúdo das etapas, o código e a validação ficam dentro da imagem.
+apiVersion: cloudnapratica/v1
+kind: Lab
+metadata:
+  name: lab01-serverless-api
+  version: "0.4.0"
+  title: "LAB01 - Serverless API"
+  description: >-
+    Uma API REST de tarefas que roda em API Gateway, Lambda e DynamoDB tem defeitos que acontecem de
+    verdade na AWS. Em cada desafio você vê o defeito acontecer no emulador, entende a causa e corrige
+    com uma ou duas linhas que o guia mostra.
+  author: "Cloud na Prática"
+  language: pt-BR
+spec:
+  certification: "AWS Certified Developer - Associate"
+  level: intermediário
+  duration: 60m
+  services: [Amazon API Gateway, AWS Lambda, Amazon DynamoDB, AWS IAM, Amazon CloudWatch Logs]
+  emulator: "MiniStack 1.5.39"
+  environment:
+    image: "ludsilva/dva-lab01:0.4.0"
+    platform: linux/amd64
+    port: 4580
+    run: >-
+      docker run --rm -it --name cnp-lab01 -p 127.0.0.1:4580:4580
+      --cap-drop ALL --security-opt no-new-privileges ludsilva/dva-lab01:0.4.0
+    resources:
+      memory: "2Gi"
+  tasks:
+    - name: "Conheça o ambiente"
+      concepts: ["integração proxy do API Gateway", "pacote .zip da Lambda", "role de execução", "CloudWatch Logs"]
+    - name: "Desafio 1 - Gravar sem perder dados"
+      concepts: ["PutItem substitui o item", "ConditionExpression attribute_not_exists", "GetItem sem resultado"]
+    - name: "Desafio 2 - Atualizar sem criar lixo"
+      concepts: ["UpdateItem cria o item (upsert)", "attribute_exists", "palavras reservadas e ExpressionAttributeNames", "DeleteItem idempotente"]
+    - name: "Desafio 3 - Ler sem varrer a tabela"
+      concepts: ["Scan x Query", "Global Secondary Index", "UpdateTable e backfill", "paginação com LastEvaluatedKey"]
+  validation: "testes automatizados dentro da imagem, um conjunto por etapa (botão Validar)"
