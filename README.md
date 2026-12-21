@@ -7,7 +7,7 @@ imagem Docker com um emulador da AWS, um guia no navegador e um terminal pronto 
 
 | Lab | Tema | Certificação | Imagem |
 |---|---|---|---|
-| [LAB01 - Serverless API](labs/lab01-serverless-api/lab.yaml) | API Gateway, Lambda e DynamoDB | AWS Certified Developer - Associate | `ludsilva/dva-lab01:0.4.0` |
+| [LAB01 - Serverless API](labs/lab01-serverless-api/lab.yaml) | API Gateway, Lambda e DynamoDB | AWS Certified Developer - Associate | `ludsilva/dva-lab01:0.4.1` |
 
 ## Requisitos
 
@@ -20,7 +20,7 @@ imagem Docker com um emulador da AWS, um guia no navegador e um terminal pronto 
 ### Pelo terminal (recomendado)
 
 ```bash
-docker run --rm -it --name cnp-lab01 -p 127.0.0.1:4580:4580 --cap-drop ALL --security-opt no-new-privileges ludsilva/dva-lab01:0.4.0
+docker run --rm -it --name cnp-lab01 -p 127.0.0.1:4580:4580 --cap-drop ALL --security-opt no-new-privileges ludsilva/dva-lab01:0.4.1
 ```
 
 Em alguns segundos aparece uma linha como esta:
@@ -36,7 +36,7 @@ nome da imagem. Para parar: o botão **Encerrar o laboratório**, no fim do lab,
 
 ### Pelo Docker Desktop
 
-1. Em **Images**, procure `ludsilva/dva-lab01`, escolha a tag `0.4.0` e clique em **Run**.
+1. Em **Images**, procure `ludsilva/dva-lab01`, escolha a tag `0.4.1` e clique em **Run**.
 2. Abra **Optional settings** e, em **Ports**, digite `4580` no campo **Host port**. Sem isso, o guia
    não fica acessível pelo navegador.
 3. Clique em **Run** e abra a aba **Logs** do container. Copie o endereço que termina com `?token=...`

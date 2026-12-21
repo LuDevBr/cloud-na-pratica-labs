@@ -1,12 +1,12 @@
 # Catálogo dos labs do Cloud na Prática. Lido por pessoas hoje e, no futuro, pela CLI "cnp".
 apiVersion: v1
-generated: "2026-12-18"
+generated: "2026-12-21"
 entries:
   lab01-serverless-api:
     - name: lab01-serverless-api
-      version: "0.4.0"
+      version: "0.4.1"
       title: "LAB01 - Serverless API"
       description: "API REST de tarefas com API Gateway, Lambda e DynamoDB, num emulador local."
       certification: "AWS Certified Developer - Associate"
-      image: "ludsilva/dva-lab01:0.4.0"
+      image: "ludsilva/dva-lab01:0.4.1"
       url: "labs/lab01-serverless-api/lab.yaml"

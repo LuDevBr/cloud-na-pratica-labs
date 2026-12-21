@@ -3,7 +3,7 @@ apiVersion: cloudnapratica/v1
 kind: Lab
 metadata:
   name: lab01-serverless-api
-  version: "0.4.0"
+  version: "0.4.1"
   title: "LAB01 - Serverless API"
   description: >-
     Uma API REST de tarefas que roda em API Gateway, Lambda e DynamoDB tem defeitos que acontecem de
@@ -18,12 +18,12 @@ spec:
   services: [Amazon API Gateway, AWS Lambda, Amazon DynamoDB, AWS IAM, Amazon CloudWatch Logs]
   emulator: "MiniStack 1.5.39"
   environment:
-    image: "ludsilva/dva-lab01:0.4.0"
+    image: "ludsilva/dva-lab01:0.4.1"
     platform: linux/amd64
     port: 4580
     run: >-
       docker run --rm -it --name cnp-lab01 -p 127.0.0.1:4580:4580
-      --cap-drop ALL --security-opt no-new-privileges ludsilva/dva-lab01:0.4.0
+      --cap-drop ALL --security-opt no-new-privileges ludsilva/dva-lab01:0.4.1
     resources:
       memory: "2Gi"
   tasks:
