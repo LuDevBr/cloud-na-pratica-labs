@@ -17,7 +17,21 @@ imagem Docker com um emulador da AWS, um guia no navegador e um terminal pronto 
 
 ## Como rodar o LAB01
 
-### Pelo terminal (recomendado)
+### Pela CLI `cnp`
+
+A `cnp` sobe o lab com as opções de segurança já definidas (porta só em `127.0.0.1`, sem privilégios extras,
+versão fixa da imagem) e mostra o endereço com o token. Baixe `cnp.exe` (Windows 11) ou `cnp-linux-amd64`
+(WSL2 e Linux) na [página de releases](../../releases), junto com o `SHA256SUMS`, e confira o SHA-256. Os binários
+não são assinados, e o Windows pode mostrar um aviso na primeira execução: veja [`cli/cnp/README.md`](cli/cnp/README.md#instalar).
+
+```bash
+cnp lab list
+cnp lab start lab01-serverless-api
+cnp lab stop lab01-serverless-api
+```
+
+Validada no Windows 11 e no WSL2 (x86-64). macOS e Linux nativo ainda não foram testados.
+### Pelo terminal (sem a CLI)
 
 ```bash
 docker run --rm -it --name cnp-lab01 -p 127.0.0.1:4580:4580 --cap-drop ALL --security-opt no-new-privileges ludsilva/dva-lab01:0.4.1
@@ -53,7 +67,8 @@ aconteceu.
 
 ## Licença
 
-Este repositório (catálogo e documentação) está sob a licença Apache-2.0. As imagens dos labs têm
-licença própria, informada no arquivo `LICENSE` dentro de cada imagem (`/lab/LICENSE`).
+Este repositório (catálogo e documentação) está sob a licença Apache-2.0. As imagens dos labs usam a
+PolyForm Noncommercial 1.0.0 (uso gratuito e não comercial): resumo em [`LICENSE-IMAGE.md`](LICENSE-IMAGE.md) e
+texto em `/lab/LICENSE` dentro da imagem. Licenças de terceiros: [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md).
 
 "AWS" e os nomes dos serviços são marcas da Amazon.com, Inc. Este projeto não é afiliado à AWS.

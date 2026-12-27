@@ -1,0 +1,3 @@
+# O build.sh roda em Linux e o VERSION entra no binário: sempre LF, também no Windows.
+*.sh     text eol=lf
+VERSION  text eol=lf
