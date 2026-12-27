@@ -51,9 +51,19 @@ janela preta pisca e fecha, e nada acontece. Use sempre por um terminal, como ab
    .\cnp.exe lab stop lab01-serverless-api
    ```
 
-Se aparecer **"O Windows protegeu o computador"** (SmartScreen): os binários não são assinados. Confira o
-SHA-256 do passo 4 e, se bater, clique em **Mais informações** e depois em **Executar assim mesmo**. Se o
-antivírus da empresa bloquear o arquivo, fale com o suporte de TI ou use o `docker run` mais abaixo.
+Se aparecer **"O Windows protegeu o computador"** (SmartScreen): os binários não são assinados, e o Windows
+marca todo arquivo baixado da internet. Confira o SHA-256 do passo 4 e, se bater, escolha uma das opções:
+
+- clique em **Mais informações** e depois em **Executar assim mesmo**; ou
+- no PowerShell, na pasta do arquivo, tire a marca de "baixado da internet" e rode de novo:
+  ```powershell
+  Unblock-File .\cnp.exe
+  .\cnp.exe version
+  ```
+
+Se não aparecer o botão **Executar assim mesmo**, o computador tem uma política que bloqueia programas não
+assinados (comum em máquinas de empresa). Não tente contornar a política: fale com o suporte de TI ou use o
+`docker run` mais abaixo, que não precisa da `cnp`.
 
 #### WSL2 e Linux
 
