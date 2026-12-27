@@ -17,20 +17,70 @@ imagem Docker com um emulador da AWS, um guia no navegador e um terminal pronto 
 
 ## Como rodar o LAB01
 
-### Pela CLI `cnp`
+### Pela CLI `cnp` (recomendado)
 
-A `cnp` sobe o lab com as opções de segurança já definidas (porta só em `127.0.0.1`, sem privilégios extras,
-versão fixa da imagem) e mostra o endereço com o token. Baixe `cnp.exe` (Windows 11) ou `cnp-linux-amd64`
-(WSL2 e Linux) na [página de releases](../../releases), junto com o `SHA256SUMS`, e confira o SHA-256. Os binários
-não são assinados, e o Windows pode mostrar um aviso na primeira execução: veja [`cli/cnp/README.md`](cli/cnp/README.md#instalar).
+A `cnp` é um programa de linha de comando: ele **não abre janela**. Se você der dois cliques no `cnp.exe`, uma
+janela preta pisca e fecha, e nada acontece. Use sempre por um terminal, como abaixo.
+
+#### Windows
+
+1. Instale o [Docker Desktop](https://www.docker.com/products/docker-desktop/) e abra-o. Espere aparecer
+   "Engine running" no canto inferior.
+2. Na [última release](../../releases/latest), baixe `cnp.exe` e `SHA256SUMS`. Guarde os dois numa pasta só,
+   por exemplo `C:\cnp`.
+3. Abra o **PowerShell** (menu Iniciar, digite "PowerShell") e entre na pasta:
+   ```powershell
+   cd C:\cnp
+   ```
+4. Confira o arquivo. Os dois valores precisam ser iguais (maiúsculas e minúsculas não importam):
+   ```powershell
+   (Get-FileHash .\cnp.exe -Algorithm SHA256).Hash
+   Get-Content .\SHA256SUMS
+   ```
+5. Rode a CLI. No PowerShell, o nome vai com `.\` na frente:
+   ```powershell
+   .\cnp.exe version
+   .\cnp.exe lab list
+   .\cnp.exe lab start lab01-serverless-api
+   ```
+   Na primeira vez, o `start` baixa a imagem do lab (cerca de 350 MB) e pode levar alguns minutos. No fim, ele
+   abre o navegador no endereço do guia, com um token. Se o navegador não abrir, copie o endereço que aparece no
+   terminal.
+6. Para terminar: o botão **Encerrar o laboratório**, no fim do guia, ou:
+   ```powershell
+   .\cnp.exe lab stop lab01-serverless-api
+   ```
+
+Se aparecer **"O Windows protegeu o computador"** (SmartScreen): os binários não são assinados. Confira o
+SHA-256 do passo 4 e, se bater, clique em **Mais informações** e depois em **Executar assim mesmo**. Se o
+antivírus da empresa bloquear o arquivo, fale com o suporte de TI ou use o `docker run` mais abaixo.
+
+#### WSL2 e Linux
 
 ```bash
-cnp lab list
-cnp lab start lab01-serverless-api
-cnp lab stop lab01-serverless-api
+mkdir -p ~/cnp && cd ~/cnp
+curl -fLO https://github.com/LuDevBr/cloud-na-pratica-labs/releases/latest/download/cnp-linux-amd64
+curl -fLO https://github.com/LuDevBr/cloud-na-pratica-labs/releases/latest/download/SHA256SUMS
+sha256sum -c --ignore-missing SHA256SUMS      # precisa mostrar: cnp-linux-amd64: OK
+chmod +x cnp-linux-amd64 && mv cnp-linux-amd64 cnp
+./cnp lab start lab01-serverless-api
 ```
 
-Validada no Windows 11 e no WSL2 (x86-64). macOS e Linux nativo ainda não foram testados.
+#### Outros comandos
+
+No Windows, use `.\cnp.exe` no lugar de `cnp`; no Linux, `./cnp`.
+
+| Comando | O que faz |
+|---|---|
+| `cnp lab list` | lista os labs, a versão e se estão rodando |
+| `cnp lab info lab01-serverless-api` | mostra a descrição e a imagem do lab |
+| `cnp lab start lab01-serverless-api --keep-code` | guarda o seu código entre uma execução e outra |
+| `cnp lab start lab01-serverless-api --port 4590` | usa outra porta, se a 4580 estiver ocupada |
+| `cnp update` | atualiza a própria `cnp` para a versão mais recente |
+
+Mais detalhes em [`cli/cnp/README.md`](cli/cnp/README.md). Validada no Windows 11 e no WSL2 (x86-64);
+Windows 10, macOS e Linux nativo ainda não foram testados.
+
 ### Pelo terminal (sem a CLI)
 
 ```bash
