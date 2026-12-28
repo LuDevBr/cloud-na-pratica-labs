@@ -11,7 +11,8 @@ imagem Docker com um emulador da AWS, um guia no navegador e um terminal pronto 
 
 ## Requisitos
 
-- Docker Desktop (Windows 11, com WSL2) ou Docker Engine no Linux, em computador x86-64.
+- Windows 10/11 ou Linux (baseado em Debian), em computador x86-64.
+- Docker Desktop no Windows (com WSL2) ou Docker Engine no Linux.
 - Cerca de 1 GB livre em disco e 2 GB de memória.
 - Internet só para baixar a imagem na primeira vez.
 
@@ -67,14 +68,40 @@ assinados (comum em máquinas de empresa). Não tente contornar a política: fal
 
 #### WSL2 e Linux
 
-```bash
-mkdir -p ~/cnp && cd ~/cnp
-curl -fLO https://github.com/LuDevBr/cloud-na-pratica-labs/releases/latest/download/cnp-linux-amd64
-curl -fLO https://github.com/LuDevBr/cloud-na-pratica-labs/releases/latest/download/SHA256SUMS
-sha256sum -c --ignore-missing SHA256SUMS      # precisa mostrar: cnp-linux-amd64: OK
-chmod +x cnp-linux-amd64 && mv cnp-linux-amd64 cnp
-./cnp lab start lab01-serverless-api
-```
+1. Confirme que o Docker está funcionando. No WSL2, abra o Docker Desktop no Windows (com a integração
+   com a sua distribuição ativada). No Linux, o serviço do Docker Engine precisa estar rodando. Para testar:
+   ```bash
+   docker version
+   ```
+   Se aparecerem as seções **Client** e **Server**, está tudo certo.
+2. Crie uma pasta para a CLI e entre nela:
+   ```bash
+   mkdir -p ~/cnp && cd ~/cnp
+   ```
+3. Baixe o binário e o arquivo de checksums da última release:
+   ```bash
+   curl -fLO https://github.com/LuDevBr/cloud-na-pratica-labs/releases/latest/download/cnp-linux-amd64
+   curl -fLO https://github.com/LuDevBr/cloud-na-pratica-labs/releases/latest/download/SHA256SUMS
+   ```
+4. Confira se o download não foi alterado. A saída precisa ser `cnp-linux-amd64: OK`:
+   ```bash
+   sha256sum -c --ignore-missing SHA256SUMS
+   ```
+5. Dê permissão de execução e renomeie o arquivo para `cnp`:
+   ```bash
+   chmod +x cnp-linux-amd64
+   mv cnp-linux-amd64 cnp
+   ```
+6. Inicie o lab:
+   ```bash
+   ./cnp lab start lab01-serverless-api
+   ```
+   Na primeira vez, o `start` baixa a imagem do lab (cerca de 350 MB) e pode levar alguns minutos. No fim,
+   ele mostra o endereço do guia, com um token. Abra esse endereço no navegador.
+7. Para terminar, use o botão **Encerrar o laboratório**, no fim do guia, ou:
+   ```bash
+   ./cnp lab stop lab01-serverless-api
+   ```
 
 #### Outros comandos
 
@@ -88,8 +115,8 @@ No Windows, use `.\cnp.exe` no lugar de `cnp`; no Linux, `./cnp`.
 | `cnp lab start lab01-serverless-api --port 4590` | usa outra porta, se a 4580 estiver ocupada |
 | `cnp update` | atualiza a própria `cnp` para a versão mais recente |
 
-Mais detalhes em [`cli/cnp/README.md`](cli/cnp/README.md). Validada no Windows 11 e no WSL2 (x86-64);
-Windows 10, macOS e Linux nativo ainda não foram testados.
+Mais detalhes em [cli/cnp/README.md](https://github.com/LuDevBr/cloud-na-pratica-labs/blob/main/cli/cnp/README.md).
+Validada no Windows 10/11, no WSL2 (x86-64) e no Linux (Debian based).
 
 ### Pelo terminal (sem a CLI)
 
