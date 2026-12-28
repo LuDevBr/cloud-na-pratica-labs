@@ -1,4 +1,4 @@
-// cnp: CLI do Cloud na Prática Labs (ADR-005).
+// cnp: CLI do Cloud na Prática Labs.
 // Lê o catálogo público e monta o "docker run" correto, com os padrões seguros do projeto.
 package main
 

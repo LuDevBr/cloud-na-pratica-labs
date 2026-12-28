@@ -9,7 +9,7 @@ a cada nova versão da imagem.
 
 - **Pacotes do Alpine** (inclui os 21 com GPL ou LGPL, como `bash`, `nano`, `busybox` e `readline`):
   receitas de build em https://gitlab.alpinelinux.org/alpine/aports (ramo `3.24-stable`; os pacotes que o
-  build atualiza do `edge`, ADR-004 item 4d, estão no ramo `master`) e arquivos-fonte em
+  build atualiza do `edge` para corrigir vulnerabilidades estão no ramo `master`) e arquivos-fonte em
   https://distfiles.alpinelinux.org/distfiles/. A versão exata de cada pacote está na tabela abaixo.
 - **Pacotes Python:** o código-fonte de cada pacote está no PyPI (https://pypi.org/project/NOME/VERSAO/).
 - **Se não conseguir obter algum código-fonte**, abra uma issue em

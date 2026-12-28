@@ -1,6 +1,6 @@
 # cnp - CLI do Cloud na Prática Labs
 
-Versão 0.1.0, ainda sem release. Sobe os laboratórios do [catálogo público](https://github.com/LuDevBr/cloud-na-pratica-labs) com o Docker que você já tem instalado, usando opções de segurança por padrão.
+Versão 0.1.0 ([releases](https://github.com/LuDevBr/cloud-na-pratica-labs/releases)). Sobe os laboratórios do [catálogo público](https://github.com/LuDevBr/cloud-na-pratica-labs) com o Docker que você já tem instalado, usando opções de segurança por padrão.
 
 Licença do código da CLI: Apache-2.0 (arquivo `LICENSE` na raiz do repositório). A licença das imagens dos laboratórios é outra: veja `LICENSE-IMAGE.md`.
 
@@ -13,7 +13,7 @@ Licença do código da CLI: Apache-2.0 (arquivo `LICENSE` na raiz do repositóri
 
 Os binários ficam na [página de releases](https://github.com/LuDevBr/cloud-na-pratica-labs/releases): `cnp.exe` (Windows 11), `cnp-linux-amd64` (WSL2 e Linux) e `SHA256SUMS`.
 
-**Os binários não são assinados** (ADR-006: sem custo de certificado). Por isso:
+**Os binários não são assinados** (o projeto não tem custo de certificado). Por isso:
 
 - **Windows:** ao abrir o `cnp.exe` pela primeira vez, o SmartScreen pode mostrar "O Windows protegeu o computador" ou "Editor desconhecido". Isso é esperado. Confira o SHA-256 (abaixo) e, se bater, clique em **Mais informações** e depois em **Executar assim mesmo**. Se preferir, rode pelo PowerShell: `.\cnp.exe version`.
 - **Confira o arquivo antes de rodar.** Baixe também o `SHA256SUMS` e compare:
@@ -74,7 +74,7 @@ Para ver o comando exato: `cnp lab start <lab> --dry-run`.
 
 - O catálogo é tratado como dado não confiável: nome, versão, imagem e caminho são validados e o que for estranho é recusado.
 - Só imagens do namespace `ludsilva/` são aceitas. Para testes, `CNP_ALLOW_ANY_IMAGE=1` desliga essa regra. Não use com catálogo de terceiros.
-- O `update` confere o SHA-256 do binário com o `SHA256SUMS` da mesma release. Isso detecta download corrompido ou trocado no caminho, mas não protege se a conta que publica as releases for invadida: os binários não são assinados (ADR-006).
+- O `update` confere o SHA-256 do binário com o `SHA256SUMS` da mesma release. Isso detecta download corrompido ou trocado no caminho, mas não protege se a conta que publica as releases for invadida: os binários não são assinados.
 - Sem internet, a CLI usa a última cópia guardada do catálogo e avisa a data.
 - Não publique a porta 4566 (emulador) nem use `-p 4580:4580` sem `127.0.0.1`: o token só protege o guia (4580), e o emulador não tem autenticação.
 
