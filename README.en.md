@@ -34,9 +34,9 @@ an AWS emulator, a guide in the browser and a ready-to-use terminal.
 - About 1 GB of free disk space and 2 GB of memory.
 - Internet access only to download the image the first time.
 
-# How to run LAB01
+## How to run LAB01
 
-## With the `cnp` CLI (recommended)
+### With the `cnp` CLI (recommended)
 
 `cnp` is a command-line program: it **does not open a window**. If you double-click `cnp.exe`, a black window
 flashes and closes, and nothing happens. Always use it from a terminal, as shown below.
@@ -45,7 +45,7 @@ flashes and closes, and nothing happens. Always use it from a terminal, as shown
 Desktop, and the lab is lighter and more stable. Windows also works, but use it only if you don't have access to
 Linux.
 
-### Windows
+#### Windows
 
 1. Install [Docker Desktop](https://www.docker.com/products/docker-desktop/) and open it. Wait until
    "Engine running" appears in the bottom corner.
@@ -88,7 +88,7 @@ If the **Run anyway** button doesn't appear, the computer has a policy that bloc
 company machines). Don't try to bypass the policy: contact IT support or use the `docker run` command below,
 which doesn't need `cnp`.
 
-### WSL2 and Linux (recommended)
+#### WSL2 and Linux (recommended)
 
 1. Confirm that Docker is working. On WSL2, open Docker Desktop on Windows (with the integration enabled for your
    distribution). On Linux, the Docker Engine service must be running. To test:
@@ -125,7 +125,7 @@ which doesn't need `cnp`.
    ./cnp lab stop lab01-serverless-api
    ```
 
-## Other commands
+### Other commands
 
 On Windows, use `.\cnp.exe` instead of `cnp`; on Linux, `./cnp`.
 
@@ -140,7 +140,7 @@ On Windows, use `.\cnp.exe` instead of `cnp`; on Linux, `./cnp`.
 More details in [cli/cnp/README.md](https://github.com/LuDevBr/cloud-na-pratica-labs/blob/main/cli/cnp/README.md).
 Tested on Windows 10/11, WSL2 (x86-64) and Linux (Debian-based).
 
-## From the terminal (without the CLI)
+### From the terminal (without the CLI)
 
 ```bash
 docker run --rm -it --name cnp-lab01 -p 127.0.0.1:4580:4580 --cap-drop ALL --security-opt no-new-privileges ludsilva/dva-lab01:0.4.2
@@ -157,7 +157,7 @@ Open that address in the browser. The token changes every time the lab starts.
 To keep your code between runs, add `-v cnp-lab01-src:/lab/src` before the image name. To stop: use the
 **Encerrar o laboratório** button at the end of the lab, or `Ctrl+C` in the terminal.
 
-## From Docker Desktop
+### From Docker Desktop
 
 1. Under **Images**, look for `ludsilva/dva-lab01`, choose the `0.4.2` tag and click **Run**.
 2. Open **Optional settings** and, under **Ports**, type `4580` in the **Host port** field. Without this, the
