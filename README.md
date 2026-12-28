@@ -1,5 +1,7 @@
 # Cloud na Prática Labs
 
+**Português** | [English](README.en.md)
+
 Laboratórios práticos de AWS que rodam no seu computador, sem conta AWS e sem custo. Cada lab é uma
 imagem Docker com um emulador da AWS, um guia no navegador e um terminal pronto para usar.
 
