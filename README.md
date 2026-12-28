@@ -3,6 +3,20 @@
 Laboratórios práticos de AWS que rodam no seu computador, sem conta AWS e sem custo. Cada lab é uma
 imagem Docker com um emulador da AWS, um guia no navegador e um terminal pronto para usar.
 
+## Índice
+
+- [Labs disponíveis](#labs-disponíveis)
+- [Requisitos](#requisitos)
+- [Como rodar o LAB01](#como-rodar-o-lab01)
+  - [Pela CLI cnp (recomendado)](#pela-cli-cnp-recomendado)
+    - [Windows](#windows)
+    - [WSL2 e Linux (recomendado)](#wsl2-e-linux-recomendado)
+  - [Outros comandos](#outros-comandos)
+  - [Pelo terminal (sem a CLI)](#pelo-terminal-sem-a-cli)
+  - [Pelo Docker Desktop](#pelo-docker-desktop)
+- [Problemas e sugestões](#problemas-e-sugestões)
+- [Licença](#licença)
+
 ## Labs disponíveis
 
 | Lab | Tema | Certificação | Imagem |
@@ -16,14 +30,16 @@ imagem Docker com um emulador da AWS, um guia no navegador e um terminal pronto 
 - Cerca de 1 GB livre em disco e 2 GB de memória.
 - Internet só para baixar a imagem na primeira vez.
 
-## Como rodar o LAB01
+# Como rodar o LAB01
 
-### Pela CLI `cnp` (recomendado)
+## Pela CLI `cnp` (recomendado)
 
 A `cnp` é um programa de linha de comando: ele **não abre janela**. Se você der dois cliques no `cnp.exe`, uma
 janela preta pisca e fecha, e nada acontece. Use sempre por um terminal, como abaixo.
 
-#### Windows
+**Linux (ou WSL2) é o ambiente mais recomendado.** O Docker roda nativamente, sem a camada extra do Docker Desktop, e o lab fica mais leve e estável. O Windows também funciona, mas use-o se não tiver acesso a Linux.
+
+### Windows
 
 1. Instale o [Docker Desktop](https://www.docker.com/products/docker-desktop/) e abra-o. Espere aparecer
    "Engine running" no canto inferior.
@@ -66,7 +82,7 @@ Se não aparecer o botão **Executar assim mesmo**, o computador tem uma políti
 assinados (comum em máquinas de empresa). Não tente contornar a política: fale com o suporte de TI ou use o
 `docker run` mais abaixo, que não precisa da `cnp`.
 
-#### WSL2 e Linux
+### WSL2 e Linux (recomendado)
 
 1. Confirme que o Docker está funcionando. No WSL2, abra o Docker Desktop no Windows (com a integração
    com a sua distribuição ativada). No Linux, o serviço do Docker Engine precisa estar rodando. Para testar:
@@ -103,7 +119,7 @@ assinados (comum em máquinas de empresa). Não tente contornar a política: fal
    ./cnp lab stop lab01-serverless-api
    ```
 
-#### Outros comandos
+## Outros comandos
 
 No Windows, use `.\cnp.exe` no lugar de `cnp`; no Linux, `./cnp`.
 
@@ -118,7 +134,7 @@ No Windows, use `.\cnp.exe` no lugar de `cnp`; no Linux, `./cnp`.
 Mais detalhes em [cli/cnp/README.md](https://github.com/LuDevBr/cloud-na-pratica-labs/blob/main/cli/cnp/README.md).
 Validada no Windows 10/11, no WSL2 (x86-64) e no Linux (Debian based).
 
-### Pelo terminal (sem a CLI)
+## Pelo terminal (sem a CLI)
 
 ```bash
 docker run --rm -it --name cnp-lab01 -p 127.0.0.1:4580:4580 --cap-drop ALL --security-opt no-new-privileges ludsilva/dva-lab01:0.4.2
@@ -135,7 +151,7 @@ Abra esse endereço no navegador. O token muda a cada vez que o lab sobe.
 Para guardar o seu código entre uma execução e outra, acrescente `-v cnp-lab01-src:/lab/src` antes do
 nome da imagem. Para parar: o botão **Encerrar o laboratório**, no fim do lab, ou `Ctrl+C` no terminal.
 
-### Pelo Docker Desktop
+## Pelo Docker Desktop
 
 1. Em **Images**, procure `ludsilva/dva-lab01`, escolha a tag `0.4.2` e clique em **Run**.
 2. Abra **Optional settings** e, em **Ports**, digite `4580` no campo **Host port**. Sem isso, o guia
