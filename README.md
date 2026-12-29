@@ -35,9 +35,12 @@ acontecem de verdade na AWS. Em cada desafio você vê o defeito acontecer no em
 uma ou duas linhas que o guia mostra. O lab tem uma etapa de apresentação e três desafios:
 
 1. **Conheça o ambiente:** integração proxy do API Gateway, pacote `.zip` da Lambda, role de execução e CloudWatch Logs.
+
 2. **Gravar sem perder dados:** `PutItem` substitui o item; `ConditionExpression` com `attribute_not_exists`.
+
 3. **Atualizar sem criar lixo:** `UpdateItem` cria o item se ele não existir (upsert); `attribute_exists`; palavras
    reservadas e `ExpressionAttributeNames`; `DeleteItem` idempotente.
+
 4. **Ler sem varrer a tabela:** `Scan` x `Query`; Global Secondary Index; paginação com `LastEvaluatedKey`.
 
 ## Requisitos
@@ -87,17 +90,21 @@ o passo a passo é o mesmo do Linux. O Windows também funciona, mas use-o se n�
 
 1. Instale o [Docker Desktop](https://www.docker.com/products/docker-desktop/) e abra-o. Espere aparecer
    "Engine running" no canto inferior.
+
 2. Na [última release](../../releases/latest), baixe `cnp.exe` e `SHA256SUMS`. Guarde os dois numa pasta só,
    por exemplo `C:\cnp`.
+
 3. Abra o **PowerShell** (menu Iniciar, digite "PowerShell") e entre na pasta:
    ```powershell
    cd C:\cnp
    ```
+
 4. Confira o arquivo. Os dois valores precisam ser iguais (maiúsculas e minúsculas não importam):
    ```powershell
    (Get-FileHash .\cnp.exe -Algorithm SHA256).Hash
    Get-Content .\SHA256SUMS
    ```
+
 5. Rode a CLI. No PowerShell, o nome vai com `.\` na frente:
    ```powershell
    .\cnp.exe version
@@ -109,6 +116,7 @@ o passo a passo é o mesmo do Linux. O Windows também funciona, mas use-o se n�
    terminal.
 
    Se o Windows mostrar **"O Windows protegeu o computador"**, veja [Problemas comuns e soluções](#problemas-comuns-e-soluções).
+
 6. Para terminar: o botão **Encerrar o laboratório**, no fim do guia, ou:
    ```powershell
    .\cnp.exe lab stop lab01-serverless-api
@@ -127,30 +135,36 @@ Pré-requisito: Linux com ambiente gráfico e navegador (veja [Requisitos](#requ
    docker version
    ```
    Se aparecerem as seções **Client** e **Server**, está tudo certo.
+
 2. Crie uma pasta para a CLI e entre nela:
    ```bash
    mkdir -p ~/cnp && cd ~/cnp
    ```
+
 3. Baixe o binário e o arquivo de checksums da última release:
    ```bash
    curl -fLO https://github.com/LuDevBr/cloud-na-pratica-labs/releases/latest/download/cnp-linux-amd64
    curl -fLO https://github.com/LuDevBr/cloud-na-pratica-labs/releases/latest/download/SHA256SUMS
    ```
+
 4. Confira se o download não foi alterado. A saída precisa ser `cnp-linux-amd64: OK`:
    ```bash
    sha256sum -c --ignore-missing SHA256SUMS
    ```
+
 5. Dê permissão de execução e renomeie o arquivo para `cnp`:
    ```bash
    chmod +x cnp-linux-amd64
    mv cnp-linux-amd64 cnp
    ```
+
 6. Inicie o lab:
    ```bash
    ./cnp lab start lab01-serverless-api
    ```
    Na primeira vez, o `start` baixa a imagem do lab (cerca de 350 MB) e pode levar alguns minutos. No fim,
    ele mostra o endereço do guia, com um token. Se o navegador não abrir sozinho, copie esse endereço e abra-o.
+
 7. Para terminar, use o botão **Encerrar o laboratório**, no fim do guia, ou:
    ```bash
    ./cnp lab stop lab01-serverless-api
@@ -204,8 +218,10 @@ do lab, ou `Ctrl+C` no terminal.
 ### Pelo Docker Desktop
 
 1. Em **Images**, procure `ludsilva/dva-lab01`, escolha a tag `0.4.2` e clique em **Run**.
+
 2. Abra **Optional settings** e, em **Ports**, digite `4580` no campo **Host port**. Sem isso, o guia
    não fica acessível pelo navegador.
+
 3. Clique em **Run** e abra a aba **Logs** do container. Copie o endereço que termina com `?token=...`
    e abra no navegador.
 
@@ -221,32 +237,40 @@ imagem para confirmar se você acertou. Ao terminar, use o botão **Encerrar o l
 
 ## Problemas comuns e soluções
 
-**O Docker não está rodando.** Sintoma: o `docker version` mostra erro ou só a seção **Client**, e o `start` falha.
-No Windows e no WSL2, abra o Docker Desktop e espere o "Engine running". No Linux, inicie o serviço do Docker
-Engine e rode `docker version` de novo.
+**O Docker não está rodando**
 
-**A porta 4580 está ocupada.** Outro programa (ou um lab anterior) usa a porta. Use outra:
-`cnp lab start lab01-serverless-api --port 4590`. Se for um lab anterior, `cnp lab stop lab01-serverless-api`.
+- Sintoma: o `docker version` mostra erro ou só a seção **Client**, e o `start` falha. No Windows e no WSL2, abra o
+  Docker Desktop e espere o "Engine running". No Linux, inicie o serviço do Docker Engine e rode `docker version`
+  de novo.
 
-**O navegador não abriu.** Copie o endereço com `?token=...` que a CLI mostrou no terminal e cole no navegador.
+**A porta 4580 está ocupada**
 
-**O SHA-256 não bate.** O arquivo veio corrompido ou foi trocado. Apague-o, baixe de novo da
-[página de releases](../../releases) do repositório e confira outra vez. Não rode um arquivo que não passou na
-conferência.
+- Outro programa (ou um lab anterior) usa a porta. Use outra: `cnp lab start lab01-serverless-api --port 4590`.
+  Se for um lab anterior, `cnp lab stop lab01-serverless-api`.
 
-**O Windows mostrou "O Windows protegeu o computador" (SmartScreen).** Os binários não são assinados, e o Windows
-marca todo arquivo baixado da internet. Confira o SHA-256 (passo 4 do Windows) e, se bater, escolha uma das opções:
+**O navegador não abriu**
 
-- clique em **Mais informações** e depois em **Executar assim mesmo**; ou
-- no PowerShell, na pasta do arquivo, tire a marca de "baixado da internet" e rode de novo:
-  ```powershell
-  Unblock-File .\cnp.exe
-  .\cnp.exe version
-  ```
+- Copie o endereço com `?token=...` que a CLI mostrou no terminal e cole no navegador.
 
-Se não aparecer o botão **Executar assim mesmo**, o computador tem uma política que bloqueia programas não
-assinados (comum em máquinas de empresa). Não tente contornar a política: fale com o suporte de TI ou use o
-[`docker run`](#pelo-terminal-sem-a-cli), que não precisa da `cnp`.
+**O SHA-256 não bate**
+
+- O arquivo veio corrompido ou foi trocado. Apague-o, baixe de novo da
+  [página de releases](https://github.com/LuDevBr/cloud-na-pratica-labs/releases) do repositório e confira outra vez.
+  Não rode um arquivo que não passou na conferência.
+
+**O Windows mostrou "O Windows protegeu o computador" (SmartScreen)**
+
+- Os binários não são assinados, e o Windows marca todo arquivo baixado da internet. Confira o SHA-256 (passo 4 do
+  Windows) e, se bater, escolha uma das opções:
+  - clique em **Mais informações** e depois em **Executar assim mesmo**; ou
+  - no PowerShell, na pasta do arquivo, tire a marca de "baixado da internet" e rode de novo:
+    ```powershell
+    Unblock-File .\cnp.exe
+    .\cnp.exe version
+    ```
+- Se não aparecer o botão **Executar assim mesmo**, o computador tem uma política que bloqueia programas não
+  assinados (comum em máquinas de empresa). Não tente contornar a política: fale com o suporte de TI ou use o
+  [`docker run`](#pelo-terminal-sem-a-cli), que não precisa da `cnp`.
 
 ## Próximos passos
 
