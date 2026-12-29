@@ -6,12 +6,13 @@ Licença do código da CLI: Apache-2.0 (arquivo `LICENSE` na raiz do repositóri
 
 ## Requisitos
 
-- Windows 11 ou WSL2 (x86-64), com Docker Desktop ou Docker Engine em execução.
-- Linux nativo: testado pela autora com Docker Engine 29 apenas na imagem; a `cnp` ainda não foi validada ali. macOS: não validado.
+- Windows 10/11, WSL2 ou Linux baseado em Debian (x86-64), com Docker Desktop ou Docker Engine em execução.
+- Use em computador com ambiente gráfico e navegador: o guia do lab abre no navegador. Linux sem ambiente gráfico (como servidor acessado só por SSH) não é indicado.
+- macOS: não validado.
 
 ## Instalar
 
-Os binários ficam na [página de releases](https://github.com/LuDevBr/cloud-na-pratica-labs/releases): `cnp.exe` (Windows 11), `cnp-linux-amd64` (WSL2 e Linux) e `SHA256SUMS`.
+Os binários ficam na [página de releases](https://github.com/LuDevBr/cloud-na-pratica-labs/releases): `cnp.exe` (Windows 10/11), `cnp-linux-amd64` (WSL2 e Linux) e `SHA256SUMS`.
 
 **Os binários não são assinados** (o projeto não tem custo de certificado). Por isso:
 
